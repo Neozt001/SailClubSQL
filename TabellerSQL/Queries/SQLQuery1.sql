@@ -1,4 +1,4 @@
-﻿--CREATE DATABASE SailClubNormal
+﻿--CREATE DATABASE SailClub2026
 
 --Boat tables
 --DROP TABLE IF EXISTS BoatTypes;
@@ -32,9 +32,9 @@ VALUES (1, 32, 23, 33, 1982),
 --DROP TABLE IF EXISTS Boats;
 CREATE TABLE Boats(
 	Boat_Id int NOT NULL,
-	Boat_SailNumber varchar(7) NOT NULL PRIMARY KEY,
+	Boat_SailNumber nvarchar(7) NOT NULL PRIMARY KEY,
 	Boat_Model_Id int NOT NULL,
-	Boat_EngineInfo varchar(50),
+	Boat_EngineInfo nvarchar(50),
 	Boat_TheBoatType_Id int
 	FOREIGN KEY (Boat_Model_Id) REFERENCES Models (Model_Id),
 	FOREIGN KEY (Boat_TheBoatType_Id) REFERENCES BoatTypes (TheBoatType_Id)
@@ -65,6 +65,8 @@ VALUES (1, 'Junior'),
 (2, 'Adult'),
 (3, 'Senior');
 
+SELECT * FROM MemberTypes;
+
 --DROP TABLE IF EXISTS MemberRoles;
 CREATE TABLE MemberRoles(
 	TheMemberRole_Id int PRIMARY KEY,
@@ -74,6 +76,8 @@ INSERT INTO MemberRoles
 VALUES (1, 'Admin'),
 (2, 'Member'),
 (3, 'Chairman');
+
+SELECT * FROM MemberRoles;
 
 --DROP TABLE IF EXISTS Members;
 CREATE TABLE Members(
@@ -95,3 +99,21 @@ VALUES (1, 'Poul', 'Hansen', '10101010', 'Gade 123', 'København', 'Mail01@gmail
 (2, 'Per', 'Hansen', '20202020', 'Gade 123', 'København', 'Mail02@gmail.dk', 2, 2);
 
 SELECT * FROM Members;
+
+--Booking tables
+--DROP TABLE IF EXISTS Bookings;
+CREATE TABLE Bookings(
+	Booking_Id int,
+	Booking_StartDate date,
+	Booking_EndDate date,
+	Booking_Destionation nvarchar(20),
+	Booking_Member_PhoneNumber nvarchar(8),
+	Booking_Boat_SailNumber nvarchar(7),
+	FOREIGN KEY (Booking_Member_PhoneNumber) REFERENCES Members (Member_PhoneNumber),
+	FOREIGN KEY (Booking_Boat_SailNumber) REFERENCES Boats (Boat_SailNumber)
+	);
+
+INSERT INTO Bookings
+VALUES (1, '2020-01-01', '2020-02-02', 'Destination A', '10101010', '16-1111');
+
+SELECT * FROM Bookings;
